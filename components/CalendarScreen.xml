@@ -17,7 +17,7 @@
     <script type="text/brightscript" uri="pkg:/source/core/AsyncTask.bs" />
     <children>
         <Rectangle id="calendarBg" width="1920" height="1080" color="0x00000000" />
-        <BrowseHero id="hero" panel="true" posterLoadWidth="564" posterLoadHeight="318" />
+        <BrowseHero id="hero" panel="true" posterLoadWidth="536" posterLoadHeight="302" />
         <Label
             id="calendarHeading"
             translation="[90, 56]"

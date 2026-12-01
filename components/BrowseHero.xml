@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="BrowseHero" extends="Group">
     <interface>
-        <field id="posterLoadWidth" type="integer" value="1120" />
-        <field id="posterLoadHeight" type="integer" value="630" />
+        <!-- Decode size for the backdrop art. Set from the parent's XML, which
+             lands after init(), so it is applied on change, not only at init. -->
+        <field id="posterLoadWidth" type="integer" value="1120" onChange="ApplyPosterLoadSize" />
+        <field id="posterLoadHeight" type="integer" value="630" onChange="ApplyPosterLoadSize" />
         <!-- Stremio MetaPreview mode: the hero becomes a card on the right
              (Discover/Calendar) instead of a full-width backdrop. -->
         <field id="panel" type="boolean" value="false" onChange="ApplyPanelMode" />

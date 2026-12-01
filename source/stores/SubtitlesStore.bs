@@ -25,11 +25,25 @@
 ' own URLs for the same reason and cannot be reached from a component — a
 ' user-defined global resolves to invalid when invoked from another component's
 ' code, which is why PercentEncode there is reached through the class.
+' Log-safe form of an addon URL. Stremio addons keep their configuration —
+' often a debrid key or an account token — in the path, not just the query,
+' so only the origin and the last path segment survive:
+'   https://host/{"token":"..."}/subtitles/movie/tt1.json -> https://host/…/tt1.json
 function RedactUrl(url as string) as string
     if url = invalid then return ""
     at = url.InStr("?")
-    if at > 0 then return url.Left(at - 1)
-    return url
+    if at > 0 then url = url.Left(at)
+    scheme = url.InStr("://")
+    if scheme < 0 then return url
+    slash = url.InStr(scheme + 3, "/")
+    if slash < 0 then return url
+    origin = url.Left(slash)
+    rest = url.Mid(slash + 1)
+    if rest = "" then return origin
+    parts = rest.Split("/")
+    last = parts[parts.Count() - 1]
+    if parts.Count() = 1 then return origin + "/" + last
+    return origin + "/…/" + last
 end function
 
 class SubtitlesStore

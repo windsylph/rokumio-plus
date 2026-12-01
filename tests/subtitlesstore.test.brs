@@ -166,3 +166,12 @@ sub Test_Subtitles_NonTextLangIsNoCode()
     Harness_Equal(store.TrackLang({ lang: "EN" }), "en", "text lang is still lowercased")
     Harness_Equal(store.PickTrack([{ lang: 42 }, { lang: "en" }], "en-GB"), 1, "a numeric lang is skipped, not thrown on")
 end sub
+' Addon URLs carry their configuration (debrid keys, account tokens) in the
+' path, so a logged URL keeps only the origin and the last segment.
+sub Test_Subtitles_RedactUrlHidesPathConfig()
+    Harness_Suite("RedactUrl keeps addon secrets out of the log")
+    Harness_Equal(RedactUrl("https://addon.example/%7B%22token%22%3A%22abc%22%7D/subtitles/movie/tt1.json"), "https://addon.example/…/tt1.json", "config path collapsed")
+    Harness_Equal(RedactUrl("https://addon.example/manifest.json?key=secret"), "https://addon.example/manifest.json", "query dropped, single segment kept")
+    Harness_Equal(RedactUrl("https://opensubtitles-v3.strem.io"), "https://opensubtitles-v3.strem.io", "bare origin unchanged")
+    Harness_Equal(RedactUrl("https://host/a?b=1"), "https://host/a", "no character lost before the query")
+end sub

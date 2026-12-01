@@ -29,7 +29,7 @@
         <!-- Background: show hero texture first, then fade in high quality. -->
         <Rectangle id="detailsBg" width="1920" height="1080" />
         <Poster id="bgPoster" translation="[0, 0]" width="1920" height="1080" loadWidth="1120" loadHeight="630" loadDisplayMode="scaleToZoom" opacity="0" />
-        <Poster id="bgPosterFull" translation="[0, 0]" width="1920" height="1080" loadWidth="1920" loadHeight="1080" loadDisplayMode="scaleToZoom" opacity="0" visible="false" />
+        <Poster id="bgPosterFull" translation="[0, 0]" width="1920" height="1080" loadWidth="1280" loadHeight="720" loadDisplayMode="scaleToZoom" opacity="0" visible="false" />
         <Rectangle id="bgScrim" width="1920" height="1080" />
 
         <PosterLoader id="bgPosterLoader" />

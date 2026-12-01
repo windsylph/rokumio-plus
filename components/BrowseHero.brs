@@ -21,12 +21,7 @@ sub init()
     if m.heroPosterLoader <> invalid then m.heroPosterLoader.target = m.heroPoster
     if m.heroLogoLoader <> invalid then m.heroLogoLoader.target = m.heroLogo
 
-    plw = m.top.posterLoadWidth
-    plh = m.top.posterLoadHeight
-    if plw <> invalid and plw > 0 and m.heroPoster <> invalid then m.heroPoster.loadWidth = plw
-    if plh <> invalid and plh > 0 and m.heroPoster <> invalid then m.heroPoster.loadHeight = plh
-    if plw <> invalid and plw > 0 and m.heroPosterPrev <> invalid then m.heroPosterPrev.loadWidth = plw
-    if plh <> invalid and plh > 0 and m.heroPosterPrev <> invalid then m.heroPosterPrev.loadHeight = plh
+    ApplyPosterLoadSize()
 
     if m.heroPosterLoader <> invalid
         m.heroPosterLoader.ObserveField("ready", "HeroOnPosterStatus")
@@ -81,6 +76,17 @@ end sub
 
 ' Stremio MetaPreview card: art on top, then logo/title, facts, genres and
 ' description inside a rounded card at the right edge.
+sub ApplyPosterLoadSize()
+    plw = m.top.posterLoadWidth
+    plh = m.top.posterLoadHeight
+    for each node in [m.heroPoster, m.heroPosterPrev]
+        if node <> invalid
+            if plw <> invalid and plw > 0 then node.loadWidth = plw
+            if plh <> invalid and plh > 0 then node.loadHeight = plh
+        end if
+    end for
+end sub
+
 sub ApplyPanelMode()
     m.heroPanel = m.top.panel = true
     card = m.top.FindNode("heroCard")

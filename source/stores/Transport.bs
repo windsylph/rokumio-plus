@@ -102,9 +102,18 @@ function CreateSyncHttpClient() as object
     ' own catch and reported as a fetch failure, turning the trace into the fault.
     client._trace = function(request as object, result as object) as object
         if result.status >= 200 and result.status < 300 then return result
+        ' Origin + last path segment only: addon URLs carry their config
+        ' (debrid keys, account tokens) in the path. Same rule as RedactUrl.
         url = request.url
         at = url.InStr("?")
-        if at > 0 then url = url.Left(at - 1)
+        if at > 0 then url = url.Left(at)
+        scheme = url.InStr("://")
+        slash = -1
+        if scheme >= 0 then slash = url.InStr(scheme + 3, "/")
+        if slash >= 0
+            parts = url.Mid(slash + 1).Split("/")
+            if parts.Count() > 1 then url = url.Left(slash) + "/…/" + parts[parts.Count() - 1]
+        end if
         try
             print "[http] " + request.method + " " + url + " -> status=" + result.status.ToStr() + " error=[" + result.error + "]"
         catch ignored

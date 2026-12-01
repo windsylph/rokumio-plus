@@ -22,7 +22,7 @@
     <children>
         <Rectangle id="discoverBg" width="1920" height="1080" color="0x00000000" />
         <Timer id="discoverRetryTimer" duration="2.0" repeat="false" />
-        <BrowseHero id="hero" panel="true" posterLoadWidth="564" posterLoadHeight="318" />
+        <BrowseHero id="hero" panel="true" posterLoadWidth="536" posterLoadHeight="302" />
 
         <Label
             id="discoverStatus"
